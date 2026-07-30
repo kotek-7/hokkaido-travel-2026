@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>北海道ドライブ旅行しおり 2026 | 8/25–27</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗻</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- 上部バー -->
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-title">北海道ドライブ旅行しおり</span>
+    <span class="brand-sub">2026/8/25–27・3名</span>
+  </div>
+  <nav id="chapters">
+    <button data-ch="0" class="ch active">全体</button>
+    <button data-ch="1" class="ch">1日目<small>8/25 火</small></button>
+    <button data-ch="2" class="ch">2日目<small>8/26 水</small></button>
+    <button data-ch="3" class="ch">3日目<small>8/27 木</small></button>
+  </nav>
+  <div class="top-actions">
+    <button id="route-pill" class="pill hidden"></button>
+    <a id="lib-btn" class="pill lib" href="docs.html">📚 資料集</a>
+  </div>
+</header>
+
+<!-- 左: 行程タイムラインパネル -->
+<aside id="panel">
+  <div class="panel-head">
+    <div id="panel-title"></div>
+    <div class="player-controls">
+      <button id="btn-prev" title="前へ">⏮</button>
+      <button id="btn-play" title="再生">▶ 再生</button>
+      <button id="btn-next" title="次へ">⏭</button>
+    </div>
+  </div>
+  <div id="panel-body"></div>
+</aside>
+<button id="panel-toggle" title="行程を開閉">🕒 行程</button>
+
+<!-- スポット詳細シート -->
+<aside id="sheet" class="hidden">
+  <button class="sheet-close" data-sheet-close>×</button>
+  <div id="sheet-body"></div>
+</aside>
+
+<!-- ルート(バリエーション)選択パネル -->
+<aside id="route-panel" class="hidden">
+  <div class="rp-head">
+    <span id="rp-title"></span>
+    <button class="sheet-close" data-rp-close>×</button>
+  </div>
+  <div id="rp-body"></div>
+</aside>
+
+<!-- 初回イントロ -->
+<div id="intro">
+  <div class="intro-card">
+    <p class="intro-kicker">2026年8月25日(火)〜27日(木)/2泊3日・3名</p>
+    <h1>北海道ドライブ旅行しおり</h1>
+    <p class="intro-route">新千歳 → 札幌 → 小樽 → 羊蹄山麓 → 洞爺湖温泉 → 支笏湖</p>
+    <p class="intro-desc">
+      京都の2名が空路で新千歳へ、札幌にいる1名と駅で合流して始まる3日間のドライブ旅。
+      小樽の夜景、朝市の海鮮、羊蹄山麓の道、洞爺湖の花火、支笏湖ブルー——
+      予算を抑えながら、外せない体験だけを一本の線でつないだ旅程です。
+      地図の上で再生しながら、分岐ルートを選び、気になる場所をタップしてください。
+    </p>
+    <div class="intro-days" id="intro-days"></div>
+    <button id="intro-start">▶ 1日目から旅程をたどる</button>
+    <p class="intro-note">宿・食事・予算などの比較資料は「📚資料集」ページにまとめてあります。</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/photos.js"></script>
+<script src="js/media.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
