@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hokkaido2026",
+  "compatibility_date": "2026-07-30",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "hokkaido2026.kotek7.com",
+      "custom_domain": true
+    }
+  ]
+}

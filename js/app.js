@@ -695,6 +695,8 @@ document.addEventListener("keydown", e => {
 // ---------- 起動 ----------
 initMap();
 renderIntro();
+// モバイルでは行程パネルを最初から開いておく
+if (window.matchMedia("(max-width: 900px)").matches) document.body.classList.add("panel-open");
 if (restoreState()) {
   // 続きから再開: イントロは出さない
   $("#intro")?.remove();
