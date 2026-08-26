@@ -68,17 +68,29 @@ function day2FullTimeline(sel) {
 function day2Plan(sel) { return TRIP.day2.variants.find(x => x.id === sel) || TRIP.day2.addons.find(a => a.id === sel); }
 function day3Plan(sel) { return TRIP.day3.variants.find(x => x.id === sel); }
 
+// 登別系(F/G/I)は空港到着まで自前の行程を持つため、共通PMのうち
+// 「関空→京都」の末尾だけを連結する。支笏湖系(A〜E)は共通PM全体を連結。
+const NOBORI_PLANS = ["F", "G", "I"];
+function day3FullTimeline(id) {
+  const base = day3Plan(id).timeline;
+  if (NOBORI_PLANS.includes(id)) {
+    const tail = TRIP.day3.commonPM.filter(e => ["kix", "kyoto-st"].includes(e.spot));
+    return [...base, ...tail];
+  }
+  return [...base, ...TRIP.day3.commonPM];
+}
+
 function chapterEntries(ch) {
   if (ch === 1) return TRIP.day1.timeline;
   if (ch === 2) return day2FullTimeline(state.d2);
-  if (ch === 3) return [...day3Plan(state.d3).timeline, ...TRIP.day3.commonPM];
+  if (ch === 3) return day3FullTimeline(state.d3);
   return [];
 }
 
 const CH_META = {
   1: { label: "1日目", date: "8/25(火)", lead: "京都から札幌へ。3人がそろい、北大とクラーク像を巡って小樽の夜景へ。" },
   2: { label: "2日目", date: "8/26(水)", lead: "朝市と六花亭のあと、選んだルートで羊蹄山麓を走り、洞爺湖の花火で締める。" },
-  3: { label: "3日目", date: "8/27(木)", lead: "早朝に湖を移り、支笏湖ブルーを楽しんでから空路で京都へ帰る。" },
+  3: { label: "3日目", date: "8/27(木)", lead: "洞爺湖から登別の火山地獄か支笏湖ブルーへ。選んだ系統を回り、新千歳19:10発で京都へ帰る。" },
 };
 
 // タイムラインを「地図上の停車地(モーメント)」へ集約する
@@ -246,7 +258,7 @@ function renderOverviewChapter() {
   const days = [
     { ch: 1, entries: TRIP.day1.timeline },
     { ch: 2, entries: day2FullTimeline(state.d2) },
-    { ch: 3, entries: [...day3Plan(state.d3).timeline, ...TRIP.day3.commonPM] },
+    { ch: 3, entries: day3FullTimeline(state.d3) },
   ];
   const all = [];
   days.forEach(d => {
@@ -446,7 +458,7 @@ let previewLayer = null;
 function variantCoords(ch, id) {
   const entries = ch === 2
     ? day2FullTimeline(id)
-    : [...day3Plan(id).timeline, ...TRIP.day3.commonPM];
+    : day3FullTimeline(id);
   return buildMoments(entries)
     .filter(m => !["kix", "kyoto-st"].includes(m.spot))
     .map(m => m.coord);
@@ -503,19 +515,27 @@ function renderRoutePanel() {
       </div>`;
   } else if (state.ch === 3) {
     const selRow = TRIP.day3.compareRows.find(r => r.id === state.d3);
-    $("#rp-title").textContent = "支笏湖での過ごし方を選ぶ";
+    $("#rp-title").textContent = "3日目のルートを選ぶ";
+    const rowHtml = r => rpOption(
+      r.id, ["F", "C"].includes(r.id), day3Plan(r.id).name.replace(/[(（].*$/, ""),
+      `宿発 <b>${esc(r.dep)}</b> · ${esc(r.cost.replace(/[+＋].*$/, ""))} · 予約${esc(r.resv)}`,
+      state.d3 === r.id, "data-pick-d3");
+    const nobori = TRIP.day3.compareRows.filter(r => r.group === "登別系");
+    const shikotsu = TRIP.day3.compareRows.filter(r => r.group === "支笏湖系");
     body.innerHTML = `
-      <p class="rp-lead">湖で何をするかで朝の出発時刻と費用が変わります。予約が要るのはAとBだけ。荒天時はCかEへ。</p>
+      <p class="rp-lead">3日目は行き先の系統が2つ。参考動画をもとに登別の火山地獄をめぐる案(F・G・I)と、支笏湖に集中する案(A〜E)。案に触れると経路をプレビュー。</p>
       <div class="rp-selected">
         <b>${selRow.id}案 ${esc(day3Plan(state.d3).name)}</b>
         <p>${esc(selRow.eval)}</p>
       </div>
-      <div class="rp-group">5案 — 体験の深さと費用で選ぶ</div>
-      ${TRIP.day3.compareRows.map(r => rpOption(
-        r.id, r.id === "C", day3Plan(r.id).name.replace(/[(（].*$/, ""),
-        `宿発 <b>${esc(r.dep)}</b> · ${esc(r.cost.replace(/[+＋].*$/, ""))} · 予約${esc(r.resv)} · 濡れ${esc(r.wet)}`,
-        state.d3 === r.id, "data-pick-d3")).join("")}
-      <div class="rp-foot"><a href="docs.html#day3">📊 5案の費用・条件くらべ</a></div>`;
+      <div class="rp-group">登別系 — オロフレ峠→登別→苫小牧→支笏湖と大周遊 <span class="rp-new">NEW</span></div>
+      ${nobori.map(rowHtml).join("")}
+      <div class="rp-group">支笏湖系 — 支笏湖に集中する</div>
+      ${shikotsu.map(rowHtml).join("")}
+      <div class="rp-foot">
+        <a href="docs.html#day3">📊 8案の費用・条件くらべ</a>
+        <a href="https://www.youtube.com/watch?v=bzMvvdEWbKg" target="_blank" rel="noopener">▶ 参考動画(登別ドライブVlog)</a>
+      </div>`;
   }
 }
 
@@ -553,8 +573,15 @@ const SPOT_LIB = {
   "muranoakari": [["ドライブ昼食の候補", "meals"]],
   "view-plaza": [["ドライブ昼食の候補", "meals"]],
   "toya-onsen": [["洞爺湖の宿8候補", "hotels"], ["洞爺湖の夕食候補", "meals"]],
-  "shikotsu": [["支笏湖5案の比較", "day3"], ["支笏湖昼食の候補", "meals"]],
-  "shikotsu-vc": [["支笏湖5案の比較", "day3"]],
+  "shikotsu": [["3日目8案の比較", "day3"], ["支笏湖昼食の候補", "meals"]],
+  "shikotsu-vc": [["3日目8案の比較", "day3"]],
+  "jigokudani": [["3日目8案の比較", "day3"]],
+  "oyunuma": [["3日目8案の比較", "day3"]],
+  "orofure": [["3日目8案の比較", "day3"]],
+  "kuttara": [["3日目8案の比較", "day3"]],
+  "marutoma": [["3日目8案の比較", "day3"]],
+  "eniwa-keikoku": [["3日目8案の比較", "day3"]],
+  "ecorin": [["3日目8案の比較", "day3"]],
   "usuzan": [["2日目追加案の比較", "day2"]],
   "otaru-museum": [["2日目追加案の比較", "day2"]],
   "aquarium": [["2日目追加案の比較", "day2"]],

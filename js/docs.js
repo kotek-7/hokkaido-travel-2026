@@ -99,15 +99,32 @@ const day2Sec = sec("day2", "2日目 — ドライブルート10案の比較",
   </table></div>
   <div class="callout">${T.day2.swapRules.map(esc).join("。")}。</div>`);
 
-const day3Sec = sec("day3", "3日目 — 支笏湖5案の比較",
-  "湖で何をするかで、朝の出発時刻・費用・装備が変わります。予約が必要なのはA(カヤック)とB(SUP)のみ。", `
+const day3Row = r => `<tr ${["F", "C"].includes(r.id) ? 'class="star"' : ""}><td><b>${r.id}</b></td>
+  <td>${esc(r.act)}</td><td class="num">${esc(r.cost)}</td><td>${esc(r.resv)}</td>
+  <td>${esc(r.wet)}</td><td class="num"><b>${esc(r.dep)}</b></td><td>${esc(r.eval)}</td></tr>`;
+const day3Sec = sec("day3", "3日目 — 8案の比較(登別系+支笏湖系)",
+  "3日目は行き先の系統が2つに分かれます。参考動画をもとに登別の火山地獄をめぐる登別系(F・G・I)と、支笏湖に集中する支笏湖系(A〜E)。登別系は洞爺湖からオロフレ峠を越えて大きく東へ周遊します。", `
+  <h3>登別系 — オロフレ峠→登別→苫小牧→支笏湖</h3>
+  <p class="note">参考にしたドライブVlog: <a href="https://www.youtube.com/watch?v=bzMvvdEWbKg" target="_blank" rel="noopener">洞爺湖→登別→支笏湖(YouTube)</a></p>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th>案</th><th>行うこと</th><th>3名費用</th><th>予約</th><th>濡れ</th><th>宿出発</th><th>ひとこと</th></tr>
-    ${T.day3.compareRows.map(r => `<tr ${r.id === "C" ? 'class="star"' : ""}><td><b>${r.id}</b></td>
-      <td>${esc(r.act)}</td><td class="num">${esc(r.cost)}</td><td>${esc(r.resv)}</td>
-      <td>${esc(r.wet)}</td><td class="num"><b>${esc(r.dep)}</b></td><td>${esc(r.eval)}</td></tr>`).join("")}
+    ${T.day3.compareRows.filter(r => r.group === "登別系").map(day3Row).join("")}
+  </table></div>
+  <h3>支笏湖系 — 支笏湖に集中する</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>案</th><th>行うこと</th><th>3名費用</th><th>予約</th><th>濡れ</th><th>宿出発</th><th>ひとこと</th></tr>
+    ${T.day3.compareRows.filter(r => r.group === "支笏湖系").map(day3Row).join("")}
   </table></div>
   <ul class="notes">${T.day3.compareNotes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+  <h3>登別系の遅延時の切り方</h3>
+  <ul class="notes">
+    <li>押しはじめたら最初に倶多楽湖を省略(F・G)</li>
+    <li>マルトマ食堂は行列次第。F=11:35 / G=12:30 / I=昼枠までに入店できなければ支笏湖方面で昼食に切替</li>
+    <li>オロフレ峠は霧が出やすい。視界不良なら展望をあきらめ通過(I)</li>
+    <li>支笏湖の水中遊覧船は強風欠航あり。欠航時は湖畔園地・ビジターセンターへ</li>
+    <li>えこりん村「とまとの森」は16:00終了。到着後まず見学(F)</li>
+    <li>いずれの案も新千歳を余裕をもって発てるよう、支笏湖は遅くとも15:55出発</li>
+  </ul>
   <h3>費用差(C案基準・3名合計)</h3>
   <div class="tbl-wrap"><table class="tbl slim">
     <tr><th>案</th><th>3名合計</th><th>差</th></tr>

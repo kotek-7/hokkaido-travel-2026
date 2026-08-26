@@ -319,6 +319,11 @@ a { color: var(--accent); }
   font-size: .7rem; font-weight: 800; color: var(--ink-sub);
   letter-spacing: .04em; margin: .7rem .2rem .3rem;
 }
+.rp-new {
+  display: inline-block; background: var(--warn); color: #fff;
+  font-size: .58rem; font-weight: 800; border-radius: 4px;
+  padding: 0 .3rem; margin-left: .3em; vertical-align: middle;
+}
 .rp-opt {
   display: flex; align-items: center; gap: .55rem;
   width: 100%; text-align: left; cursor: pointer;

@@ -40,5 +40,12 @@ const PHOTOS = {
   "sakaimachi": "https://commons.wikimedia.org/wiki/Special:FilePath/Sakaimachi%20street%20Otaru%20Hokkaido07n-a.jpg?width=900",
   "ukimido": "https://commons.wikimedia.org/wiki/Special:FilePath/Laketoya.jpg?width=900",
   "takahashi": "https://commons.wikimedia.org/wiki/Special:FilePath/Niseko-Annupuri.JPG?width=900",
-  "orgel": "https://commons.wikimedia.org/wiki/Special:FilePath/Otaru%20Music%20Box%20Museum%202014.jpg?width=900"
+  "orgel": "https://commons.wikimedia.org/wiki/Special:FilePath/Otaru%20Music%20Box%20Museum%202014.jpg?width=900",
+  "orofure": "https://commons.wikimedia.org/wiki/Special:FilePath/Orofure%20pass.jpg?width=900",
+  "jigokudani": "https://commons.wikimedia.org/wiki/Special:FilePath/Noboribetsu%20hot%20spring%20jigokudani.JPG?width=900",
+  "kuttara": "https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Kuttara%201.JPG?width=900",
+  "hakusen": "https://commons.wikimedia.org/wiki/Special:FilePath/Hakusen%20Fall.JPG?width=900",
+  "marutoma": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/%E3%83%9E%E3%83%AB%E3%83%88%E3%83%9E%E9%A3%9F%E5%A0%82_-_panoramio.jpg/960px-%E3%83%9E%E3%83%AB%E3%83%88%E3%83%9E%E9%A3%9F%E5%A0%82_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "oyunuma": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/131102_Noboribetsu_Onsen_Hokkaido_Japan01s3.jpg/960px-131102_Noboribetsu_Onsen_Hokkaido_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ecorin": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/20181107_%E6%94%AF%E8%8A%B4%E6%9C%AD%E5%B9%8C_6426_%2848437298047%29.jpg/960px-20181107_%E6%94%AF%E8%8A%B4%E6%9C%AD%E5%B9%8C_6426_%2848437298047%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
 };
